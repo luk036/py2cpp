@@ -24,8 +24,16 @@ ctest --test-dir build --output-on-failure  # Verbose tests
 ### XMake
 
 ```bash
-xmake f -m release -y && xmake && xmake run test_py2cpp
+xmake f -m release -y              # configure
+xmake -y                          # build the test suite
+xmake test -v                     # run the doctest suite
+
+xmake f -m release -y --tests=n   # configure without tests
+xmake f -m release -y --native=y  # tune release builds for the host CPU
+xmake install -o staging          # install headers + CMake package files
 ```
+
+`--native=y` is off by default so that artifacts stay portable.
 
 ### Single Test
 

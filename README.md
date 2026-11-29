@@ -71,6 +71,24 @@ To collect code coverage information, run CMake with the `-DPY2CPP_ENABLE_COVERA
 > `py2cpp/nx2bgl.hpp` adapter uses Boost.Graph; projects that do not include that
 > header do not need Boost installed.
 
+### Build with xmake
+
+An equivalent `xmake.lua` is provided for the [xmake](https://xmake.io) build system.
+
+```bash
+xmake f -m release -y              # configure
+xmake -y                          # build the test suite
+xmake test -v                     # run the doctest suite
+
+xmake f -m release -y --tests=n   # configure without tests
+xmake f -m release -y --native=y  # tune release builds for the host CPU
+
+xmake install -o staging          # install headers + CMake package files
+```
+
+`--native=y` enables `-march=native` / `/arch=AVX2` for release builds; it is off
+by default so that artifacts stay portable.
+
 ### Run clang-format
 
 Use the following commands from the project's root directory to check and fix C++ and CMake source style.
